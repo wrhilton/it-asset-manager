@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hardware Assets - IT Asset Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <h2>🖥️ IT Assets</h2>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="/">📊 Dashboard</a></li>
+            <li><a href="/hardware" class="active">💻 Hardware</a></li>
+            <li><a href="/software">📦 Software</a></li>
+            <li><a href="/network">🌐 Network</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <h1>Hardware Assets</h1>
+            <div class="header-actions">
+                <button id="addAssetBtn" class="btn btn-primary">+ Add Hardware</button>
+                <button id="exportBtn" class="btn btn-secondary">📤 Export CSV</button>
+            </div>
+        </header>
+
+        <div class="container">
+            <!-- Filters -->
+            <section class="filters-section">
+                <div class="filters">
+                    <input type="text" id="searchInput" placeholder="🔍 Search assets..." class="search-input">
+                    <select id="typeFilter" class="filter-select">
+                        <option value="">All Types</option>
+                        <option value="Desktop">Desktop</option>
+                        <option value="Laptop">Laptop</option>
+                        <option value="Server">Server</option>
+                        <option value="Tablet">Tablet</option>
+                        <option value="Phone">Phone</option>
+                    </select>
+                    <select id="statusFilter" class="filter-select">
+                        <option value="">All Status</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="Retired">Retired</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Assets Table -->
+            <section class="table-section">
+                <div class="card">
+                    <div class="table-container">
+                        <table id="hardwareTable">
+                            <thead>
+                                <tr>
+                                    <th>Asset Tag</th>
+                                    <th>Type</th>
+                                    <th>Manufacturer</th>
+                                    <th>Model</th>
+                                    <th>Hostname</th>
+                                    <th>Location</th>
+                                    <th>Assigned To</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="hardwareTableBody">
+                                <tr>
+                                    <td colspan="9" class="no-data">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Add/Edit Modal -->
+    <div id="assetModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Hardware Asset</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="assetForm">
+                    <input type="hidden" id="assetId">
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="assetTag">Asset Tag *</label>
+                            <input type="text" id="assetTag" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="assetType">Type *</label>
+                            <select id="assetType" required>
+                                <option value="">Select Type</option>
+                                <option value="Desktop">Desktop</option>
+                                <option value="Laptop">Laptop</option>
+                                <option value="Server">Server</option>
+                                <option value="Tablet">Tablet</option>
+                                <option value="Phone">Phone</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="manufacturer">Manufacturer</label>
+                            <input type="text" id="manufacturer">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="model">Model</label>
+                            <input type="text" id="model">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="serialNumber">Serial Number</label>
+                            <input type="text" id="serialNumber">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="hostname">Hostname</label>
+                            <input type="text" id="hostname">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ipAddress">IP Address</label>
+                            <input type="text" id="ipAddress">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="macAddress">MAC Address</label>
+                            <input type="text" id="macAddress">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="department">Department</label>
+                            <input type="text" id="department">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="assignedTo">Assigned To</label>
+                            <input type="text" id="assignedTo">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="purchaseDate">Purchase Date</label>
+                            <input type="date" id="purchaseDate">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="warrantyExpiry">Warranty Expiry</label>
+                            <input type="date" id="warrantyExpiry">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="status">Status</label>
+                            <select id="status">
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                                <option value="Maintenance">Maintenance</option>
+                                <option value="Retired">Retired</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" form="assetForm" class="btn btn-primary">Save Asset</button>
+                <button class="btn btn-secondary close-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/hardware.js') }}"></script>
+</body>
+</html>

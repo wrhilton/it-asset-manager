@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Asset Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <h2>🖥️ IT Assets</h2>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="/" class="active">📊 Dashboard</a></li>
+            <li><a href="/hardware">💻 Hardware</a></li>
+            <li><a href="/software">📦 Software</a></li>
+            <li><a href="/network">🌐 Network</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <h1>Dashboard</h1>
+            <div class="header-actions">
+                <button id="scanBtn" class="btn btn-primary">🔍 Scan This System</button>
+                <button id="exportBtn" class="btn btn-secondary">📤 Export</button>
+            </div>
+        </header>
+
+        <div class="container">
+            <!-- Statistics Cards -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">💻</div>
+                    <div class="stat-details">
+                        <h3 id="totalHardware">0</h3>
+                        <p>Hardware Assets</p>
+                        <span id="activeHardware" class="stat-subtext">0 Active</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-details">
+                        <h3 id="totalSoftware">0</h3>
+                        <p>Software Licenses</p>
+                        <span id="licenseUsage" class="stat-subtext">0/0 Used</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🌐</div>
+                    <div class="stat-details">
+                        <h3 id="totalNetwork">0</h3>
+                        <p>Network Devices</p>
+                        <span id="activeNetwork" class="stat-subtext">0 Active</span>
+                    </div>
+                </div>
+
+                <div class="stat-card alert">
+                    <div class="stat-icon">⚠️</div>
+                    <div class="stat-details">
+                        <h3 id="expiring">0</h3>
+                        <p>Expiring Soon</p>
+                        <span class="stat-subtext">Next 30 Days</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-section">
+                <div class="card chart-card">
+                    <h2>Hardware by Type</h2>
+                    <canvas id="hardwareChart"></canvas>
+                </div>
+
+                <div class="card chart-card">
+                    <h2>Asset Status Distribution</h2>
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Recent Assets -->
+            <section class="recent-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Recent Hardware Assets</h2>
+                        <a href="/hardware" class="view-all">View All →</a>
+                    </div>
+                    <div class="table-container">
+                        <table id="recentHardwareTable">
+                            <thead>
+                                <tr>
+                                    <th>Asset Tag</th>
+                                    <th>Type</th>
+                                    <th>Manufacturer</th>
+                                    <th>Model</th>
+                                    <th>Location</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentHardwareBody">
+                                <tr>
+                                    <td colspan="6" class="no-data">No assets found. Add your first asset or scan this system.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Expiring Items -->
+            <section class="alerts-section">
+                <div class="card alert-card">
+                    <h2>⚠️ Items Expiring Soon</h2>
+                    <div id="expiringList" class="list-container">
+                        <p class="no-data">No items expiring in the next 30 days</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Scan Modal -->
+    <div id="scanModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>System Scan Results</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body" id="scanResults">
+                <div class="loading">Scanning system...</div>
+            </div>
+            <div class="modal-footer">
+                <button id="importBtn" class="btn btn-primary" style="display:none;">Import This System</button>
+                <button class="btn btn-secondary close-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
